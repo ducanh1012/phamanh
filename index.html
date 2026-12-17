@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Profile Cá Nhân | VNUF2</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#gioi-thieu" class="brand">🌿 VNUF2 Profile</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#gioi-thieu" class="active">Giới thiệu</a>
+        <a href="#ky-nang">Kỹ năng</a>
+        <a href="#du-an">Dự án</a>
+        <a href="#tai-lieu">Tài liệu</a>
+        <a href="#loi-chuc">Lời chúc</a>
+        <button id="themeToggle" class="btn btn-secondary btn-sm" type="button">🌙 Tối</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- GIỚI THIỆU -->
+    <section id="gioi-thieu" class="hero section">
+      <div class="container">
+        <div class="hero-card">
+          <div class="avatar" aria-hidden="true">VP</div>
+          <div class="hero-info">
+            <h1>Xin chào, mình là Sinh viên VNUF2</h1>
+            <p class="hero-role">Sinh viên Công nghệ Thông tin • Yêu thích Web &amp; Google Apps Script</p>
+            <p class="hero-bio">
+              Trang cá nhân chia sẻ thông tin học tập, kho tài liệu chọn lọc (chỉ đọc) và bảng lưu giữ lời chúc từ bạn bè, thầy cô.
+            </p>
+            <div class="hero-actions">
+              <a href="#tai-lieu" class="btn btn-primary">📚 Xem Tài liệu</a>
+              <a href="#loi-chuc" class="btn btn-secondary">💌 Gửi Lời chúc</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KỸ NĂNG -->
+    <section id="ky-nang" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Kỹ năng</h2>
+          <p>Các công nghệ và công cụ mình đang học và sử dụng trong học tập.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Frontend Cơ bản</h3>
+            <p class="wish-meta">Xây dựng giao diện tĩnh gọn nhẹ, chuẩn responsive.</p>
+            <div class="skills-list">
+              <span class="badge">HTML5</span>
+              <span class="badge">CSS3</span>
+              <span class="badge">JavaScript</span>
+              <span class="badge">Dark/Light Mode</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Backend Serverless</h3>
+            <p class="wish-meta">Lưu trữ và xử lý dữ liệu trực tiếp với Google Workspace.</p>
+            <div class="skills-list">
+              <span class="badge">Google Sheets</span>
+              <span class="badge">Apps Script</span>
+              <span class="badge">REST GET/POST</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Công cụ &amp; Triển khai</h3>
+            <p class="wish-meta">Quản lý phiên bản và xuất bản web miễn phí.</p>
+            <div class="skills-list">
+              <span class="badge">Git / GitHub</span>
+              <span class="badge">GitHub Pages</span>
+              <span class="badge">Cloudflare Pages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DỰ ÁN -->
+    <section id="du-an" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Dự án tiêu biểu</h2>
+          <p>Một số sản phẩm thực hành nổi bật.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Web Profile + Góc Tài liệu &amp; Lời chúc</h3>
+            <p>Ứng dụng web tĩnh kết nối Google Sheets qua Google Apps Script, tách riêng trang quản trị CRUD an toàn bằng Admin Key.</p>
+            <div class="skills-list">
+              <span class="badge badge-public">Đang hoạt động</span>
+              <span class="badge">Vanilla JS</span>
+              <span class="badge">GAS</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Quản lý Công việc Học tập</h3>
+            <p>Bảng tính tự động hóa nhắc lịch học, theo dõi điểm rèn luyện và tổng hợp tiến độ đồ án theo từng học kỳ.</p>
+            <div class="skills-list">
+              <span class="badge">Google Sheets</span>
+              <span class="badge">Automation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GÓC CHIA SẺ TÀI LIỆU (CHỈ ĐỌC) -->
+    <section id="tai-lieu" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>📚 Góc Chia sẻ Tài liệu</h2>
+          <p>Chỉ hiển thị các tài liệu đã được duyệt công khai (chế độ chỉ xem).</p>
+        </div>
+
+        <div id="docsNotice" class="banner-demo hidden">
+          <span>⚠️ Chưa cấu hình <code>GAS_WEBAPP_URL</code> trong <code>config.js</code> — đang hiển thị dữ liệu mẫu.</span>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="docSearch" placeholder="Tìm theo tiêu đề tài liệu..." aria-label="Tìm kiếm tài liệu" />
+          <select id="docSubjectFilter" aria-label="Lọc theo môn học">
+            <option value="">Tất cả môn học</option>
+          </select>
+          <select id="docTypeFilter" aria-label="Lọc theo loại file">
+            <option value="">Tất cả loại file</option>
+          </select>
+        </div>
+
+        <div id="docResultCount" class="result-count">Đang tải tài liệu...</div>
+        <div id="docsGrid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- FORM & BẢNG LỜI CHÚC -->
+    <section id="loi-chuc" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>💌 Gửi &amp; Bảng Lời Chúc</h2>
+          <p>MSSV và Email của bạn sẽ được giữ bí mật, chỉ hiển thị công khai sau khi gửi (hoặc theo kiểm duyệt).</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Gửi lời chúc mới</h3>
+            <form id="wishForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="mssv">MSSV *</label>
+                  <input type="text" id="mssv" name="mssv" required placeholder="VD: 2251010001" />
+                </div>
+                <div class="form-group">
+                  <label for="ho_ten">Họ và tên *</label>
+                  <input type="text" id="ho_ten" name="ho_ten" required placeholder="Nguyễn Văn A" />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email (tùy chọn)</label>
+                  <input type="email" id="email" name="email" placeholder="example@domain.com" />
+                </div>
+                <div class="form-group">
+                  <label for="nguoi_nhan">Người nhận</label>
+                  <input type="text" id="nguoi_nhan" name="nguoi_nhan" value="CaLop" placeholder="CaLop" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="noi_dung">Nội dung lời chúc *</label>
+                <textarea id="noi_dung" name="noi_dung" required placeholder="Nhập lời chúc của bạn..."></textarea>
+              </div>
+              <button type="submit" id="wishSubmitBtn" class="btn btn-primary">Gửi lời chúc</button>
+              <div id="wishStatus" class="status-msg hidden" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div>
+            <h3 style="margin-top:0;">Lời chúc mới nhất</h3>
+            <div id="wishesList">
+              <div class="empty-state">Đang tải lời chúc...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL XEM CHI TIẾT TÀI LIỆU -->
+  <dialog id="docModal">
+    <div class="dialog-header">
+      <h3 id="modalDocTitle">Chi tiết tài liệu</h3>
+      <button type="button" class="btn btn-secondary btn-sm" id="closeDocModal" aria-label="Đóng">✕</button>
+    </div>
+    <div class="doc-meta" style="margin-bottom: 12px;">
+      <span class="badge" id="modalDocCode"></span>
+      <span class="badge" id="modalDocSubject"></span>
+      <span class="badge" id="modalDocType"></span>
+    </div>
+    <p id="modalDocDesc" style="margin: 0 0 18px;"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn btn-secondary" id="cancelDocModal">Đóng</button>
+      <a id="modalDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Mở tài liệu ↗</a>
+    </div>
+  </dialog>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 VNUF2 Web Profile. Xây dựng với HTML, CSS, Vanilla JS &amp; Google Apps Script.</span>
+      <a href="admin.html" title="Trang quản trị CRUD">Quản trị</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
